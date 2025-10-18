@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    /* theme */
+    --background: 240 40% 5%;
+    --foreground: 210 100% 98%;
+
+    --card: 280 35% 8%;
+    --card-foreground: 210 100% 98%;
+
+    --popover: 280 35% 8%;
+    --popover-foreground: 210 100% 98%;
+
+    --primary: 281 65% 43%;
+    --primary-foreground: 210 100% 98%;
+
+    --secondary: 280 50% 20%;
+    --secondary-foreground: 210 100% 98%;
+
+    --muted: 280 30% 15%;
+    --muted-foreground: 280 15% 65%;
+
+    --accent: 325 76% 63%;
+    --accent-foreground: 210 100% 98%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 100% 98%;
+
+    --border: 280 25% 20%;
+    --input: 280 25% 20%;
+    --ring: 281 65% 43%;
+
+    --radius: 0.75rem;
+
+    /* cosmic highlights */
+    --cosmic-glow: 281 65% 55%;
+    --nebula-purple: 281 65% 43%;
+    --nebula-pink: 325 76% 63%;
+    --cosmic-cyan: 187 65% 43%;
+    --starlight: 187 100% 75%;
+    --deep-space: 280 50% 3%;
+
+    /* gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(281 65% 25%), hsl(325 76% 30%), hsl(280 40% 8%));
+    --gradient-nebula: linear-gradient(180deg, hsl(281 60% 15%), hsl(280 40% 5%));
+    --gradient-card: linear-gradient(145deg, hsl(280 35% 10%), hsl(280 35% 6%));
+    
+    /* shadows & glows */
+    --glow-cosmic: 0 0 30px hsl(var(--cosmic-glow) / 0.4);
+    --glow-subtle: 0 10px 40px -10px hsl(var(--cosmic-glow) / 0.3);
+    --shadow-deep: 0 20px 60px -15px hsl(280 50% 0% / 0.5);
+  }
+}
+
+@layer utilities {
+  .gradient-cosmic {
+    background: var(--gradient-cosmic);
+  }
+  
+  .gradient-nebula {
+    background: var(--gradient-nebula);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .glow-cosmic {
+    box-shadow: var(--glow-cosmic);
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--cosmic-glow) / 0.5);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  @keyframes glow {
+    from {
+      filter: drop-shadow(0 0 5px hsl(var(--cosmic-glow) / 0.5));
+    }
+    to {
+      filter: drop-shadow(0 0 20px hsl(var(--cosmic-glow) / 0.8));
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-ubuntu;
+  }
+}
